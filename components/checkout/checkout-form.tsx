@@ -61,29 +61,6 @@ type AndreaniBranchOption = {
   addressLine: string
 }
 
-function addBusinessDays(baseDate: Date, days: number) {
-  const nextDate = new Date(baseDate)
-  let remainingDays = days
-
-  while (remainingDays > 0) {
-    nextDate.setDate(nextDate.getDate() + 1)
-    const day = nextDate.getDay()
-    if (day !== 0 && day !== 6) {
-      remainingDays -= 1
-    }
-  }
-
-  return nextDate
-}
-
-function formatDeliveryDate(date: Date) {
-  return new Intl.DateTimeFormat('es-AR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(date)
-}
-
 function MercadoPagoBadge({ compact = false }: { compact?: boolean }) {
   return (
     <span
@@ -222,13 +199,6 @@ export function CheckoutForm({
   }, [appliedCoupon, shippingPreview.discountAmount, subtotal])
   const isBranchPickup = deliveryMode === 'BRANCH' && !shippingPreview.isBariloche
   const selectedBranch = branchOptions.find((branch) => branch.id === selectedBranchId) ?? null
-  const estimatedDeliveryWindow = useMemo(() => {
-    const today = new Date()
-    return {
-      from: addBusinessDays(today, 5),
-      to: addBusinessDays(today, 10),
-    }
-  }, [])
   const shouldShowShippingPrice = hasValidProvince && hasValidCity && form.postalCode.trim().length >= 3
   const shippingLabel = isBranchPickup ? 'Retiro en sucursal Andreani' : shippingPreview.isBariloche ? 'Envío a domicilio Bariloche' : 'Envío a domicilio'
 
@@ -926,7 +896,7 @@ export function CheckoutForm({
             <h1 className="mt-4 font-display text-4xl tracking-[-0.05em] text-black md:text-5xl">Elegí cómo recibir tu pedido y pagalo de forma simple</h1>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-black/62 md:text-base md:leading-8">
               Definí si querés envío a domicilio o retiro en sucursal Andreani, completá tus datos y seguí al pago.
-              Vas a ver el tiempo estimado de entrega antes de terminar la compra y después vas a poder revisar el estado del pedido desde tu cuenta.
+              Vas a poder revisar el estado del pedido desde tu cuenta después de comprar.
             </p>
             {state.status !== 'idle' ? (
               <div
@@ -1176,15 +1146,6 @@ export function CheckoutForm({
                 ) : null}
                 {!isBranchPickup || selectedBranch ? (
                   <>
-                    <div className="mt-5 rounded-[20px] border border-black/8 bg-white px-4 py-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-black/48">Tiempo estimado de entrega</p>
-                      <p className="mt-2 text-sm font-medium text-black/82">
-                        Entre el {formatDeliveryDate(estimatedDeliveryWindow.from)} y el {formatDeliveryDate(estimatedDeliveryWindow.to)}.
-                      </p>
-                      <p className="mt-1 text-xs text-black/54">
-                        Son entre 5 y 10 días hábiles desde la confirmación del pago.
-                      </p>
-                    </div>
                     {shippingPreview.isBariloche ? (
                       <div className="mt-4">
                         <BarilocheDeliveryCountdown variant="block" showStatusBadge />
@@ -1696,13 +1657,6 @@ export function CheckoutForm({
               <span>Total</span>
               <span>{shouldShowShippingPrice ? formatPrice(shippingPreview.total) : formatPrice(Math.max(0, shippingPreview.total - shippingPreview.shippingAmount))}</span>
             </div>
-          </div>
-
-          <div className="mt-4 rounded-[22px] border border-black/8 bg-[#fafaf8] px-4 py-4 text-sm text-black/66">
-            <p className="font-semibold text-black/82">{shippingLabel}</p>
-            <p className="mt-1">
-              Entrega estimada entre el {formatDeliveryDate(estimatedDeliveryWindow.from)} y el {formatDeliveryDate(estimatedDeliveryWindow.to)}.
-            </p>
           </div>
 
           <p className="mt-4 text-sm leading-6 text-red-700">
