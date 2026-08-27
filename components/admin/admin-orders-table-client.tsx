@@ -21,6 +21,7 @@ export type AdminOrderRow = {
   city?: string
   trackingNumber?: string
   pinUrl?: string
+  whatsappPendingUrl?: string
   whatsappVisitTodayUrl?: string
   whatsappOutsideUrl?: string
   whatsappCancelUrl?: string
@@ -362,6 +363,16 @@ export function AdminOrdersTableClient({ orders }: { orders: AdminOrderRow[] }) 
                               className="rounded-full border border-emerald-200 bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-800 transition hover:bg-emerald-600 hover:text-white"
                             >
                               WPP hoy
+                            </Link>
+                          ) : null}
+                          {order.whatsappPendingUrl ? (
+                            <Link
+                              href={order.whatsappPendingUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="rounded-full border border-fuchsia-200 bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-fuchsia-800 transition hover:bg-fuchsia-600 hover:text-white"
+                            >
+                              WPP pendiente
                             </Link>
                           ) : null}
                           {order.whatsappOutsideUrl ? (

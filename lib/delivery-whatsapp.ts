@@ -134,6 +134,24 @@ export function buildWhatsAppCancelForStockMessage(order: WhatsAppOrderLike) {
   ].join('\n')
 }
 
+export function buildWhatsAppPendingPaymentMessage(order: WhatsAppOrderLike) {
+  const displayNumber = order.shortCode ?? order.orderNumber
+
+  return [
+    `Hola ${order.customerName}! 👋`,
+    `Te escribimos por tu pedido #${displayNumber} de Patagónicos.`,
+    '',
+    `Productos: ${summarizeProducts(order.items)}`,
+    `Total pendiente: ${formatPrice(order.total)}`,
+    `Pago: ${buildPaymentCopy(order)}`,
+    '',
+    'Vimos que la compra quedó pendiente de pago.',
+    'Si querés finalizarla, podés responder este mensaje y te ayudamos a completarla.',
+    '',
+    'Muchas gracias 🏔️',
+  ].join('\n')
+}
+
 export function buildWhatsAppUrl(phone: string, message: string) {
   const normalizedPhone = normalizeArgentinaPhone(phone)
 
