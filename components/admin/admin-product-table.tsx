@@ -50,7 +50,7 @@ export function AdminProductTable({ products }: { products: AdminProduct[] }) {
                         <p className="mt-1 truncate text-xs text-black/45">{product.slug}</p>
                         {product.freeShippingUpsell ? (
                           <span className="mt-2 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-800">
-                            Empuje envío gratis
+                            Envío gratis
                           </span>
                         ) : null}
                       </div>

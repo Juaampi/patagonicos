@@ -6,8 +6,8 @@ export function isDogfaceProduct(product: Pick<Product, 'name' | 'slug'>) {
   return /dogface/i.test(product.name) || /dogface/i.test(product.slug)
 }
 
-export function qualifiesForFreeShippingBadge(product: Pick<Product, 'price'>) {
-  return product.price >= PROMO_FREE_SHIPPING_THRESHOLD
+export function qualifiesForFreeShippingBadge(product: Pick<Product, 'price' | 'freeShippingUpsell'>) {
+  return Boolean(product.freeShippingUpsell) || product.price >= PROMO_FREE_SHIPPING_THRESHOLD
 }
 
 export function isBestSellerHighlight(product: Pick<Product, 'name' | 'slug' | 'salesCount'>) {

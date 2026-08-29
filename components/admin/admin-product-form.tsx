@@ -1113,7 +1113,7 @@ export function AdminProductForm({
         </label>
         <label className="inline-flex items-center gap-2">
           <input type="checkbox" name="freeShippingUpsell" defaultChecked={editProduct?.freeShippingUpsell} />
-          Sugerir para envío gratis
+          Producto con envío gratis
         </label>
         <label className="inline-flex items-center gap-2">
           <input type="checkbox" name="comboArmable" defaultChecked={editProduct?.comboArmable} />
