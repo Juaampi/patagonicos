@@ -168,6 +168,21 @@ const defaultCategories = [
     slug: 'accesorios',
     description: 'Accesorios funcionales para completar la protección.',
   },
+  {
+    name: 'Tecnología',
+    slug: 'tecnologia',
+    description: 'Tecnología y gadgets importados para el día a día.',
+  },
+  {
+    name: 'Hogar',
+    slug: 'hogar',
+    description: 'Productos importados para disfrutar y organizar tu hogar.',
+  },
+  {
+    name: 'Otros importados',
+    slug: 'otros-importados',
+    description: 'Novedades y productos importados de distintas categorías.',
+  },
 ]
 
 export async function ensureBaseCategories() {

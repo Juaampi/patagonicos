@@ -22,7 +22,7 @@ export function SiteFooter({ settings }: { settings: StoreSettingsSnapshot }) {
         <div>
           <Logo variant="footer" />
           <p className="mt-5 max-w-sm text-sm leading-7 text-black/62">
-            Abrigo pensado para acompañar a perros y gatos en los días fríos, con comodidad, cuidado y protección real para cada paseo.
+            Indumentaria para mascotas, tecnología, hogar y productos importados elegidos para acompañarte todos los días.
           </p>
           <Link
             href={instagramUrl}
@@ -37,7 +37,7 @@ export function SiteFooter({ settings }: { settings: StoreSettingsSnapshot }) {
         <div>
           <p className="eyebrow">Tienda</p>
           <div className="mt-4 space-y-3 text-sm text-black/68">
-            <Link href="/productos" className="block hover:text-black">Productos</Link>
+            <Link href="/productos" className="block hover:text-black">Tienda</Link>
             <Link href="/adoptame" className="block hover:text-black">Mascotas en adopción</Link>
             <Link href="/carrito" className="block hover:text-black">Carrito</Link>
             <Link href={instagramUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-black">

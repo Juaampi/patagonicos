@@ -22,9 +22,9 @@ const speciesContent: Record<Product['animalType'], { eyebrow: string; title: st
     description: 'Piezas térmicas, cómodas y más suaves en lectura visual para encontrar rápido lo que buscás.',
   },
   HUMAN: {
-    eyebrow: 'Línea humanos',
-    title: 'Productos para madres, padres y personas de la comunidad',
-    description: 'Una línea pensada para sumar productos para humanos dentro del mismo catálogo.',
+    eyebrow: 'Productos importados',
+    title: 'Tecnología, hogar y más para tu día a día',
+    description: 'Descubrí productos importados de distintas categorías, seleccionados para vos y tu casa.',
   },
 }
 
@@ -161,7 +161,7 @@ export default async function ProductsPage({
   const finderActive = settings.petSizeFinderEnabled && hasPetFinderCriteria(finderInput)
   const filteredByAnimal = selectedAnimal ? products.filter((product) => product.animalType === selectedAnimal) : products
   const allCategories = Array.from(new Set(filteredByAnimal.map((product) => product.category)))
-  const normalizedCategory = selectedCategory && allCategories.includes(selectedCategory) ? selectedCategory : null
+  const normalizedCategory = selectedCategory
   const finderMatchedProducts = finderActive
     ? filteredByAnimal.filter((product) => getProductSizeRecommendation(product, finderInput))
     : filteredByAnimal
@@ -176,12 +176,20 @@ export default async function ProductsPage({
       <div className="card-surface overflow-hidden p-7 md:p-9">
         <div className="max-w-3xl">
           <SectionHeading
-            eyebrow={selectedAnimal ? speciesContent[selectedAnimal].eyebrow : 'Colección completa'}
-            title={selectedAnimal ? speciesContent[selectedAnimal].title : 'Productos ordenados para encontrar más rápido'}
+            eyebrow={selectedAnimal ? speciesContent[selectedAnimal].eyebrow : normalizedCategory ?? 'Colección completa'}
+            title={
+              selectedAnimal
+                ? speciesContent[selectedAnimal].title
+                : normalizedCategory
+                  ? `Productos de ${normalizedCategory}`
+                  : 'Productos ordenados para encontrar más rápido'
+            }
             description={
               selectedAnimal
                 ? speciesContent[selectedAnimal].description
-                : 'Unificamos la lectura del catálogo para que la navegación sea más clara, sin repetir filtros ni mezclar especies.'
+                : normalizedCategory
+                  ? `Explorá nuestra selección de ${normalizedCategory.toLocaleLowerCase('es')}.`
+                  : 'Explorá todas las categorías de Patagónicos: indumentaria para mascotas, tecnología, hogar y más.'
             }
           />
         </div>
@@ -242,7 +250,7 @@ export default async function ProductsPage({
                   href={buildProductsHref('HUMAN', normalizedCategory, selectedSort, finderParams)}
                   className={`rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedAnimal === 'HUMAN')}`}
                 >
-                  Humanos
+                  Importados
                 </Link>
               ) : null}
             </div>
@@ -298,7 +306,7 @@ export default async function ProductsPage({
           <div className="card-surface p-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/48">Cómo recorrer</p>
             <div className="mt-4 space-y-3 text-sm leading-7 text-black/62">
-              <p>Primero elegí si querés ver todo el catálogo o una sola línea.</p>
+              <p>Primero elegí si querés ver todo el catálogo o un departamento.</p>
               <p>Después filtrá por categoría para acotar la búsqueda sin repetir secciones.</p>
               <p>Las cards mantienen cuotas, precio y variantes para que la decisión sea más rápida.</p>
             </div>
@@ -363,7 +371,7 @@ export default async function ProductsPage({
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/48">Sin resultados</p>
               <h2 className="mt-3 font-display text-3xl tracking-[-0.05em]">No encontramos productos con ese filtro</h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-black/62">
-                Probá volver a todas las categorías o cambiar de línea para ver más opciones disponibles.
+                Probá volver a todas las categorías o cambiar de departamento para ver más opciones disponibles.
               </p>
               <div className="mt-6">
                 <Link href="/productos" className="button-secondary">

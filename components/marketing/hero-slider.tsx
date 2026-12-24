@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 export function HeroSlider() {
   return (
@@ -18,17 +19,23 @@ export function HeroSlider() {
           <div className="shell w-full py-12 md:py-18">
             <div className="max-w-[33rem]">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/72 md:text-[12px]">
-                Indumentaria para mascotas
+                Patagónicos importadores
               </p>
               <p className="mt-3 text-sm font-semibold uppercase tracking-[0.16em] text-white/88 md:text-[15px]">
-                Lluvia · viento · aventura
+                Mascotas · tecnología · hogar
               </p>
               <h1 className="mt-5 max-w-[11ch] font-display text-[clamp(2.45rem,8vw,5.1rem)] font-black leading-[0.92] tracking-[-0.075em] text-white">
-                Protección real para cada salida.
+                Elegidos para acompañarte todos los días.
               </h1>
               <p className="mt-5 max-w-[34rem] text-[14px] leading-6 text-white/84 md:mt-6 md:text-[17px] md:leading-8">
-                Prendas pensadas para lluvia, viento, trekking y uso real. En Patagónicos además donamos el 5% de cada compra a refugios de animales de toda Argentina.
+                Indumentaria y accesorios para perros, tecnología, hogar y productos importados para vos. Además, donamos el 5% de cada compra a refugios de animales de toda Argentina.
               </p>
+              <Link
+                href="/productos"
+                className="mt-7 inline-flex rounded-full bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-black transition hover:bg-white/85"
+              >
+                Explorar la tienda
+              </Link>
             </div>
           </div>
         </div>

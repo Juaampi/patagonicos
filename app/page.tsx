@@ -10,7 +10,8 @@ import { ProductCard } from '@/components/products/product-card'
 import { faqItems } from '@/lib/store-data'
 import { getPublicAdoptionPets } from '@/lib/server/adoption'
 import { ensureStoreSettings } from '@/lib/server/fulfillment'
-import { getProductsByAnimal, getStarProduct, groupProductsByCategory } from '@/lib/store'
+import { getAllProducts, getStarProduct, groupProductsByCategory } from '@/lib/store'
+import { Cpu, House, Package, PawPrint } from 'lucide-react'
 import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
@@ -18,9 +19,9 @@ export const dynamic = 'force-dynamic'
 const speciesMeta = {
   DOG: {
     eyebrow: 'Perros',
-    title: 'Indumentaria para lluvia, viento y aventura',
+    title: 'Abrigo y accesorios para perros',
     description:
-      'Impermeables, camperas, buzos, botas y accesorios pensados para uso real, trekking, viento y salidas de todos los días.',
+      'Prendas y accesorios para acompañarlos en sus paseos, en casa y en cada aventura.',
   },
   CAT: {
     eyebrow: 'Gatos',
@@ -29,14 +30,41 @@ const speciesMeta = {
       'Piezas más livianas, cómodas y térmicas para interior frío, traslados y mascotas que necesitan cobertura extra.',
   },
   HUMAN: {
-    eyebrow: 'Humanos',
-    title: 'Productos para madres, padres y personas de la comunidad',
+    eyebrow: 'Importados para todos los días',
+    title: 'Tecnología, hogar y nuevos hallazgos',
     description:
-      'Una línea para sumar productos para humanos dentro del universo de la marca.',
+      'Productos importados seleccionados para hacer más simple y disfrutable tu día a día.',
   },
 } as const
 
-function renderCategoryBlocks(animalProducts: Awaited<ReturnType<typeof getProductsByAnimal>>) {
+const departments = [
+  {
+    title: 'Para perros',
+    description: 'Abrigo, indumentaria y accesorios.',
+    href: '/productos?animal=DOG',
+    icon: PawPrint,
+  },
+  {
+    title: 'Tecnología',
+    description: 'Gadgets y soluciones para todos los días.',
+    href: '/productos?category=Tecnología',
+    icon: Cpu,
+  },
+  {
+    title: 'Hogar',
+    description: 'Ideas prácticas para tus espacios.',
+    href: '/productos?category=Hogar',
+    icon: House,
+  },
+  {
+    title: 'Otros importados',
+    description: 'Novedades y hallazgos para descubrir.',
+    href: '/productos?category=Otros%20importados',
+    icon: Package,
+  },
+]
+
+function renderCategoryBlocks(animalProducts: Awaited<ReturnType<typeof getAllProducts>>) {
   const grouped = Array.from(groupProductsByCategory(animalProducts).entries())
 
   return grouped.map(([category, items]) => (
@@ -47,7 +75,7 @@ function renderCategoryBlocks(animalProducts: Awaited<ReturnType<typeof getProdu
           <h3 className="mt-2 font-display text-3xl tracking-[-0.05em] md:text-4xl">{category}</h3>
         </div>
         <p className="max-w-2xl text-sm leading-7 text-black/58">
-          {items.length} producto{items.length > 1 ? 's' : ''} disponible{items.length > 1 ? 's' : ''} en esta línea.
+          {items.length} producto{items.length > 1 ? 's' : ''} disponible{items.length > 1 ? 's' : ''} en esta categoría.
         </p>
       </div>
       <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -62,10 +90,11 @@ function renderCategoryBlocks(animalProducts: Awaited<ReturnType<typeof getProdu
 export default async function HomePage() {
   const settings = await ensureStoreSettings()
   const starProduct = await getStarProduct('DOG')
-  const dogProducts = await getProductsByAnimal('DOG')
-  const catProducts = await getProductsByAnimal('CAT')
-  const humanProducts = await getProductsByAnimal('HUMAN')
-  const comboProducts = [...dogProducts, ...catProducts, ...humanProducts].filter((product) => product.comboArmable)
+  const allProducts = await getAllProducts()
+  const dogProducts = allProducts.filter((product) => product.animalType === 'DOG')
+  const catProducts = allProducts.filter((product) => product.animalType === 'CAT')
+  const humanProducts = allProducts.filter((product) => product.animalType === 'HUMAN')
+  const comboProducts = allProducts.filter((product) => product.comboArmable)
   const adoptionPets = await getPublicAdoptionPets()
   const hasCatProducts = catProducts.length > 0
   const hasHumanProducts = humanProducts.length > 0
@@ -73,6 +102,36 @@ export default async function HomePage() {
   return (
     <>
       <HeroSlider />
+
+      <section className="shell mt-10 md:mt-14">
+        <SectionHeading
+          eyebrow="Patagónicos importadores"
+          title="Un mundo de productos para todos los días"
+          description="Seguimos acompañando a tus mascotas y sumamos tecnología, hogar y productos importados elegidos para vos."
+        />
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {departments.map((department) => {
+            const Icon = department.icon
+
+            return (
+              <Link
+                key={department.title}
+                href={department.href}
+                className="group rounded-[26px] border border-black/10 bg-white p-5 transition hover:-translate-y-1 hover:border-black/20 hover:shadow-[0_18px_40px_rgba(0,0,0,0.08)] md:p-6"
+              >
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#f2f2ee] text-black transition group-hover:bg-black group-hover:text-white">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 font-display text-2xl tracking-[-0.04em]">{department.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-black/58">{department.description}</p>
+                <span className="mt-5 inline-flex text-xs font-semibold uppercase tracking-[0.14em] text-black/68">
+                  Explorar sección <span className="ml-2 transition group-hover:translate-x-1">→</span>
+                </span>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
 
       <ProductFeature product={starProduct} />
 
@@ -190,8 +249,8 @@ export default async function HomePage() {
         <div className="card-surface p-7 md:p-9">
           <SectionHeading
             eyebrow="Preguntas frecuentes"
-            title="Envíos, uso y talles sin ruido visual"
-            description="Información clara, técnica y alineada con una marca de indumentaria para mascotas."
+            title="Comprá con toda la información clara"
+            description="Encontrá respuestas sobre envíos, productos, cambios y formas de pago."
           />
         </div>
         <div className="space-y-4">

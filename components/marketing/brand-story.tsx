@@ -18,30 +18,25 @@ export function BrandStory() {
               <p className="eyebrow">Quiénes somos</p>
             </div>
             <h2 className="mt-4 max-w-[12ch] font-display text-4xl tracking-[-0.06em] text-black md:text-5xl">
-              Una marca nacida desde el cuidado real.
+              Una marca que crece sin perder su esencia.
             </h2>
           </div>
 
           <div className="max-w-3xl space-y-5 text-[15px] leading-8 text-black/68 md:text-base">
             <p>
-              Somos una marca que nace desde el amor y la empatía hacia los animales.
+              Patagónicos nació desde el amor y la empatía hacia los animales.
             </p>
             <p>
-              Entendemos que ellos sienten igual que nosotros. Si una persona siente frío, un animal
-              también puede sentirlo.
+              Empezamos creando abrigo y accesorios para mascotas, inspirados en el clima y la vida
+              de la Patagonia.
             </p>
             <p>
-              Hoy en día muchos perros pasan la mayor parte del tiempo dentro del hogar, por lo que
-              los cambios bruscos de temperatura pueden afectarles físicamente al salir al exterior.
+              Hoy ampliamos ese universo: seleccionamos productos importados de tecnología, hogar y
+              otras categorías para acompañarte también en tu día a día.
             </p>
             <p>
-              En climas fríos, el viento, la lluvia y las bajas temperaturas pueden generar tensión
-              muscular, incomodidad y enfermedades, especialmente durante paseos o actividades al
-              aire libre.
-            </p>
-            <p>
-              Por eso diseñamos productos cómodos, funcionales y preparados para acompañarlos en
-              cualquier aventura.
+              Seguimos comprometidos con el bienestar animal: donamos el 5% de cada compra a
+              refugios de toda Argentina.
             </p>
           </div>
         </div>

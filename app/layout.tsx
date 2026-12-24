@@ -21,9 +21,9 @@ const grotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: 'Patagónicos | Indumentaria para mascotas en Bariloche',
+  title: 'Patagónicos | Importados para vos y tus mascotas',
   description:
-    'Marca premium de indumentaria para mascotas en Bariloche. Camperas, abrigo y protección real para frío, nieve, viento y humedad.',
+    'Indumentaria para mascotas y productos importados de tecnología, hogar y más. Envíos a todo el país desde Patagónicos.',
 }
 
 const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || 'G-KZNYV9TE96'

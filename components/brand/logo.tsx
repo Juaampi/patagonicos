@@ -44,7 +44,7 @@ export function Logo({
             inverted ? 'text-white/74' : 'text-black/68',
           )}
         >
-          Indumentaria para mascotas
+          Importados para vos
         </span>
       ) : null}
     </Link>

@@ -27,7 +27,7 @@ function InstagramGlyph({ className = 'h-4 w-4' }: { className?: string }) {
 
 const navItems = [
   { href: '/', label: 'Inicio' },
-  { href: '/productos', label: 'Productos' },
+  { href: '/productos', label: 'Tienda' },
   { href: '/cambios', label: 'Cambios' },
   { href: '/adoptame', label: 'Proximamente', sublabel: 'Mascotas en adopcion', disabled: true },
   { href: '/envios', label: 'Envíos' },
