@@ -2,7 +2,8 @@
 
 import { AdoptionStatus, Prisma } from '@prisma/client'
 import { revalidatePath } from 'next/cache'
-import { deleteProductImage, uploadProductImage } from '@/lib/cloudinary'
+import { deleteStoredImage } from '@/lib/image-storage'
+import { uploadImageKitFile } from '@/lib/imagekit'
 import { prisma } from '@/lib/prisma'
 import type { AdoptionPet } from '@/types/store'
 
@@ -157,11 +158,11 @@ export async function saveAdoptionPetAction(
     const uploadedImages = await Promise.all(
       imageFiles.slice(0, 3).map(async (file, index) => {
         const tempPath = `data:${file.type};base64,${Buffer.from(await file.arrayBuffer()).toString('base64')}`
-        const uploaded = await uploadProductImage(tempPath, 'patitas-andinas/adoptions')
+        const uploaded = await uploadImageKitFile(tempPath, 'patagonicos/adoptions')
 
         return {
-          url: uploaded.secure_url,
-          cloudinaryId: uploaded.public_id,
+          url: uploaded.url,
+          cloudinaryId: uploaded.storageId,
           alt: `${name} ${currentImageCount + index + 1}`,
           sortOrder: currentImageCount + index,
         }
@@ -171,7 +172,7 @@ export async function saveAdoptionPetAction(
     if (existingPet && deleteImageIds.length > 0) {
       const imagesToDelete = existingPet.images.filter((image) => deleteImageIds.includes(image.id))
       await Promise.all(
-        imagesToDelete.map((image) => (image.cloudinaryId ? deleteProductImage(image.cloudinaryId) : Promise.resolve())),
+        imagesToDelete.map((image) => (image.cloudinaryId ? deleteStoredImage(image.cloudinaryId) : Promise.resolve())),
       )
     }
 
@@ -256,7 +257,7 @@ export async function deleteAdoptionPetAction(formData: FormData) {
   }
 
   await Promise.all(
-    pet.images.map((image) => (image.cloudinaryId ? deleteProductImage(image.cloudinaryId) : Promise.resolve())),
+    pet.images.map((image) => (image.cloudinaryId ? deleteStoredImage(image.cloudinaryId) : Promise.resolve())),
   )
 
   await prisma.adoptionPet.delete({

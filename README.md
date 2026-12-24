@@ -6,7 +6,7 @@ Tienda online premium para indumentaria outdoor para perros en Bariloche, con es
 
 - `app/`: App Router con home, catálogo, producto, carrito, perfil, admin y rutas API.
 - `components/`: layout, branding, marketing, producto, checkout, perfil y admin.
-- `lib/`: datos demo, helpers de tienda, Prisma, Cloudinary, Mercado Pago, email y auth.
+- `lib/`: datos demo, helpers de tienda, Prisma, ImageKit, Mercado Pago, email y auth.
 - `prisma/schema.prisma`: modelo de datos para Neon Postgres.
 - `netlify.toml`: despliegue preparado con plugin de Next.js para Netlify.
 
@@ -15,14 +15,14 @@ Tienda online premium para indumentaria outdoor para perros en Bariloche, con es
 - Next.js + React
 - Tailwind CSS
 - Prisma + Neon Postgres
-- Cloudinary opcional / almacenamiento local en `public/uploads`
+- ImageKit opcional para imágenes nuevas
 - Mercado Pago preparado
 - Emails transaccionales preparados
 - Deploy en Netlify
 
 ## Variables de entorno
 
-Copiar `.env.example` a `.env` y completar:
+Crear `.env.local` en la raíz del proyecto y completar las variables necesarias:
 
 ```bash
 DATABASE_URL=
@@ -34,6 +34,8 @@ ADMIN_EMAIL=
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
+IMAGEKIT_PUBLIC_KEY=
+IMAGEKIT_PRIVATE_KEY=
 MERCADOPAGO_ACCESS_TOKEN=
 MERCADOPAGO_PUBLIC_KEY=
 EMAIL_PROVIDER=console
@@ -61,5 +63,7 @@ npm run seed
 - Carrito/checkout listo para crear orden pendiente.
 - Perfil con ingreso por email/magic link preparado.
 - Admin básico funcional para productos, órdenes y clientes.
-- Si configurás Cloudinary, las imágenes se suben ahí. Si no configurás esas credenciales, el admin guarda imágenes locales en `public/uploads`.
+- Las nuevas imágenes se suben a ImageKit con autenticación firmada desde el servidor. Configurá `IMAGEKIT_PUBLIC_KEY` y `IMAGEKIT_PRIVATE_KEY` para habilitar las subidas.
+- Cargá ambas variables también en la configuración de entorno de Netlify para habilitar las subidas en producción. `IMAGEKIT_PRIVATE_KEY` debe permanecer solo del lado del servidor, sin prefijo `NEXT_PUBLIC_`.
+- Las imágenes que ya están en Cloudinary siguen usando sus URLs actuales; mantené la cuenta y las credenciales hasta migrarlas si querés dejar de depender completamente de Cloudinary.
 - Mercado Pago y emails listos para conectar con credenciales reales.

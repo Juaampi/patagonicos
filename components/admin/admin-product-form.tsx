@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { LoaderCircle, Plus, Trash2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useActionState, useEffect, useMemo, useState } from 'react'
-import { uploadProductImageFromBrowser, type UploadedCloudinaryAsset } from '@/lib/client/cloudinary-upload'
+import { uploadProductImageFromBrowser, type UploadedImageAsset } from '@/lib/client/imagekit-upload'
 import { saveProductAction } from '@/lib/server/catalog'
 import { compareProductSizes, OUT_OF_STOCK_PLACEHOLDER_SIZE } from '@/lib/variant-utils'
 import { AdminProductSubmit } from './admin-product-submit'
@@ -66,7 +66,7 @@ type VariantDraft = {
   sizeStocks: string
   sku: string
   newImageName: string
-  uploadedImage: UploadedCloudinaryAsset | null
+  uploadedImage: UploadedImageAsset | null
   isUploading: boolean
   uploadError: string
 }
@@ -76,14 +76,14 @@ type InfoImageDraft = {
   fileName: string
   type: 'INFO' | 'LIFESTYLE'
   sortOrder: string
-  uploadedImage: UploadedCloudinaryAsset | null
+  uploadedImage: UploadedImageAsset | null
   isUploading: boolean
   uploadError: string
 }
 
 type MainImageDraft = {
   fileName: string
-  uploadedImage: UploadedCloudinaryAsset | null
+  uploadedImage: UploadedImageAsset | null
   isUploading: boolean
   uploadError: string
 }
@@ -511,7 +511,7 @@ export function AdminProductForm({
       <input type="hidden" name="variants" value={variantPayload} />
       <input type="hidden" name="sizeGuides" value={sizeGuidePayload} />
       <input type="hidden" name="uploadedMainImageUrl" value={mainImage.uploadedImage?.url ?? ''} />
-      <input type="hidden" name="uploadedMainImagePublicId" value={mainImage.uploadedImage?.publicId ?? ''} />
+      <input type="hidden" name="uploadedMainImageStorageId" value={mainImage.uploadedImage?.storageId ?? ''} />
       {removedImageIds.map((imageId) => (
         <input key={imageId} type="hidden" name="deleteImageIds" value={imageId} />
       ))}
@@ -741,7 +741,7 @@ export function AdminProductForm({
 
                   <input type="hidden" name="imageColorAssignments" value={variant.uploadedImage ? variant.colorName : ''} />
                   <input type="hidden" name="uploadedVariantImageUrls" value={variant.uploadedImage?.url ?? ''} />
-                  <input type="hidden" name="uploadedVariantImagePublicIds" value={variant.uploadedImage?.publicId ?? ''} />
+                  <input type="hidden" name="uploadedVariantImageStorageIds" value={variant.uploadedImage?.storageId ?? ''} />
                   <input
                     type="file"
                     accept="image/*"
@@ -992,7 +992,7 @@ export function AdminProductForm({
                 <input type="hidden" name="infoImageTypes" value={image.type} />
                 <input type="hidden" name="infoImageSortOrders" value={image.sortOrder} />
                 <input type="hidden" name="uploadedInfoImageUrls" value={image.uploadedImage?.url ?? ''} />
-                <input type="hidden" name="uploadedInfoImagePublicIds" value={image.uploadedImage?.publicId ?? ''} />
+                <input type="hidden" name="uploadedInfoImageStorageIds" value={image.uploadedImage?.storageId ?? ''} />
                 <div className="grid gap-3 md:grid-cols-[1.1fr_0.9fr_0.6fr]">
                   <div>
                     <p className="text-[11px] uppercase tracking-[0.16em] text-black/45">Archivo</p>

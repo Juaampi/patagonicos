@@ -20,17 +20,32 @@ export function optimizeCloudinaryImageUrl(url?: string | null, transformation =
   return query ? `${optimizedBaseUrl}?${query}` : optimizedBaseUrl
 }
 
+export function optimizeImageUrl(url?: string | null) {
+  const normalized = url?.trim() ?? ''
+
+  if (!normalized.startsWith('https://ik.imagekit.io/')) {
+    return optimizeCloudinaryImageUrl(normalized) || normalized
+  }
+
+  const parsedUrl = new URL(normalized)
+  if (!parsedUrl.searchParams.has('tr')) {
+    parsedUrl.searchParams.set('tr', 'f-auto,q-auto')
+  }
+
+  return parsedUrl.toString()
+}
+
 export function optimizeStoreProductImages(product: Product): Product {
   return {
     ...product,
-    mainImageUrl: optimizeCloudinaryImageUrl(product.mainImageUrl) || product.mainImageUrl,
+    mainImageUrl: optimizeImageUrl(product.mainImageUrl) || product.mainImageUrl,
     images: product.images.map((image) => ({
       ...image,
-      url: optimizeCloudinaryImageUrl(image.url) || image.url,
+      url: optimizeImageUrl(image.url) || image.url,
     })),
     reviews: product.reviews.map((review) => ({
       ...review,
-      imageUrl: optimizeCloudinaryImageUrl(review.imageUrl) || review.imageUrl,
+      imageUrl: optimizeImageUrl(review.imageUrl) || review.imageUrl,
     })),
   }
 }
