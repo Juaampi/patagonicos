@@ -11,7 +11,7 @@ import { faqItems } from '@/lib/store-data'
 import { getPublicAdoptionPets } from '@/lib/server/adoption'
 import { ensureStoreSettings } from '@/lib/server/fulfillment'
 import { getAllProducts, getStarProduct, groupProductsByCategory } from '@/lib/store'
-import { Cpu, House, Package, PawPrint } from 'lucide-react'
+import { ArrowUpRight, Cpu, House, Package, PawPrint } from 'lucide-react'
 import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
@@ -39,24 +39,28 @@ const speciesMeta = {
 
 const departments = [
   {
+    number: '01',
     title: 'Para perros',
     description: 'Abrigo, indumentaria y accesorios.',
     href: '/productos?animal=DOG',
     icon: PawPrint,
   },
   {
+    number: '02',
     title: 'Tecnología',
     description: 'Gadgets y soluciones para todos los días.',
     href: '/productos?category=Tecnología',
     icon: Cpu,
   },
   {
+    number: '03',
     title: 'Hogar',
     description: 'Ideas prácticas para tus espacios.',
     href: '/productos?category=Hogar',
     icon: House,
   },
   {
+    number: '04',
     title: 'Otros importados',
     description: 'Novedades y hallazgos para descubrir.',
     href: '/productos?category=Otros%20importados',
@@ -103,7 +107,7 @@ export default async function HomePage() {
     <>
       <HeroSlider />
 
-      <section className="shell mt-10 md:mt-14">
+      <section id="departamentos" className="shell mt-10 scroll-mt-32 md:mt-14">
         <SectionHeading
           eyebrow="Patagónicos importadores"
           title="Un mundo de productos para todos los días"
@@ -117,15 +121,20 @@ export default async function HomePage() {
               <Link
                 key={department.title}
                 href={department.href}
-                className="group rounded-[26px] border border-black/10 bg-white p-5 transition hover:-translate-y-1 hover:border-black/20 hover:shadow-[0_18px_40px_rgba(0,0,0,0.08)] md:p-6"
+                className="group relative isolate overflow-hidden rounded-[28px] border border-black/8 bg-white p-5 shadow-[0_12px_36px_rgba(17,24,39,0.04)] transition duration-300 hover:-translate-y-1 hover:border-emerald-900/20 hover:shadow-[0_22px_52px_rgba(17,24,39,0.11)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800 md:p-6"
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#f2f2ee] text-black transition group-hover:bg-black group-hover:text-white">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 font-display text-2xl tracking-[-0.04em]">{department.title}</h3>
+                <span className="pointer-events-none absolute -right-10 -top-12 -z-10 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(23,107,96,0.1),transparent_70%)] transition duration-500 group-hover:scale-150" />
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-[#176b60] ring-1 ring-emerald-900/5 transition duration-300 group-hover:rotate-[-4deg] group-hover:bg-[#102d2a] group-hover:text-white">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="font-mono text-[10px] font-medium tracking-[0.16em] text-black/55">{department.number} / 04</span>
+                </div>
+                <h3 className="mt-6 font-display text-2xl tracking-[-0.04em]">{department.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-black/58">{department.description}</p>
-                <span className="mt-5 inline-flex text-xs font-semibold uppercase tracking-[0.14em] text-black/68">
-                  Explorar sección <span className="ml-2 transition group-hover:translate-x-1">→</span>
+                <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#176b60]">
+                  Explorar sección
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </span>
               </Link>
             )
