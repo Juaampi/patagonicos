@@ -40,6 +40,7 @@ export function HeroSlider() {
                 <Link
                   href="/productos"
                   className="inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#102d2a] shadow-[0_12px_32px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5 hover:bg-emerald-50"
+                  style={{ color: '#102d2a' }}
                 >
                   Explorar la tienda
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
