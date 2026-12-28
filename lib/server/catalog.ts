@@ -427,7 +427,7 @@ export async function getFeaturedCatalogProducts() {
 
 export async function getStarCatalogProduct() {
   const items = await getCatalogProducts()
-  return items[0]
+  return items.find((product) => product.productStar)
 }
 
 export async function getFreeShippingUpsellProduct() {

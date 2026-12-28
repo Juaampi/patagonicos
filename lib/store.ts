@@ -17,11 +17,9 @@ export async function getFeaturedProducts(animalType?: Product['animalType']) {
   return animalType ? products.filter((product) => product.animalType === animalType) : products
 }
 
-export async function getStarProduct(animalType?: Product['animalType']) {
+export async function getStarProduct() {
   const products = optimizeStoreProductsImages(await getCatalogProducts())
-  const filtered = animalType ? products.filter((product) => product.animalType === animalType) : products
-  const starProduct = filtered.find((product) => product.productStar)
-  return starProduct ?? filtered[0] ?? products[0]
+  return products.find((product) => product.productStar)
 }
 
 export async function getProductBySlug(slug: string) {

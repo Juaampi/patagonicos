@@ -93,7 +93,7 @@ function renderCategoryBlocks(animalProducts: Awaited<ReturnType<typeof getAllPr
 
 export default async function HomePage() {
   const settings = await ensureStoreSettings()
-  const starProduct = await getStarProduct('DOG')
+  const starProduct = await getStarProduct()
   const allProducts = await getAllProducts()
   const dogProducts = allProducts.filter((product) => product.animalType === 'DOG')
   const catProducts = allProducts.filter((product) => product.animalType === 'CAT')
@@ -142,7 +142,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <ProductFeature product={starProduct} />
+      {starProduct ? <ProductFeature product={starProduct} /> : null}
 
       {comboProducts.length > 0 ? (
         <section className="shell mt-12 md:mt-20">
