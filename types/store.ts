@@ -47,6 +47,7 @@ export type Product = {
   name: string
   animalType: 'DOG' | 'CAT' | 'HUMAN'
   salesCount?: number
+  productStar?: boolean
   category: string
   price: number
   compareAtPrice?: number

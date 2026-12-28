@@ -306,6 +306,7 @@ function mapDbProduct(product: CatalogDbProduct): Product {
     name: product.name,
     animalType: product.animalType,
     salesCount: paidSalesCount,
+    productStar: product.productStar,
     category: product.category.name,
     price: product.price,
     compareAtPrice: product.compareAtPrice ?? undefined,
