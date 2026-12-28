@@ -163,7 +163,7 @@ export function ProductFeature({ product }: { product: Product }) {
           </div>
 
           <div className="flex flex-col p-3 md:p-4 xl:p-5">
-            <p className="eyebrow">{showBestSellerBadge ? 'Producto más vendido' : 'Producto destacado'}</p>
+            {showBestSellerBadge ? <p className="eyebrow">Producto más vendido</p> : null}
             <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div>
                 {salesBadgeLabel ? (
