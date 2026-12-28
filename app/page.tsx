@@ -55,7 +55,7 @@ const departments = [
   {
     number: '03',
     title: 'Hogar',
-    description: 'Ideas prácticas para tus espacios.',
+    description: 'Ideas prácticas, cocina y cafeteras.',
     href: '/productos?category=Hogar',
     icon: House,
   },
@@ -145,7 +145,7 @@ export default async function HomePage() {
       <ProductFeature product={starProduct} />
 
       {comboProducts.length > 0 ? (
-        <section className="shell mt-20">
+        <section className="shell mt-12 md:mt-20">
           <SectionHeading
             eyebrow="Productos 2x1"
             title="Llevás 2 y el segundo va gratis"
@@ -160,12 +160,12 @@ export default async function HomePage() {
       ) : null}
 
       {settings.petSizeFinderEnabled ? (
-        <section className="shell mt-20">
+        <section className="shell mt-12 md:mt-20">
           <PetSizeFinderCard />
         </section>
       ) : null}
 
-      <section className="shell mt-20">
+      <section className="shell mt-12 md:mt-20">
         <SectionHeading
           eyebrow={speciesMeta.DOG.eyebrow}
           title={speciesMeta.DOG.title}
@@ -175,7 +175,7 @@ export default async function HomePage() {
       </section>
 
       {hasCatProducts ? (
-        <section className="shell mt-24">
+        <section className="shell mt-14 md:mt-24">
           <SectionHeading
             eyebrow={speciesMeta.CAT.eyebrow}
             title={speciesMeta.CAT.title}
@@ -186,7 +186,7 @@ export default async function HomePage() {
       ) : null}
 
       {hasHumanProducts ? (
-        <section className="shell mt-24">
+        <section className="shell mt-14 md:mt-24">
           <SectionHeading
             eyebrow={speciesMeta.HUMAN.eyebrow}
             title={speciesMeta.HUMAN.title}
@@ -203,7 +203,7 @@ export default async function HomePage() {
         barilocheEnabled={settings.barilocheEnabled}
       />
 
-      <section className="shell mt-20">
+      <section className="shell mt-12 md:mt-20">
         <div className="changes-highlight overflow-hidden rounded-[36px] border border-[#cfe5d9] bg-[linear-gradient(135deg,#f5fbf7_0%,#edf7f1_52%,#e2f3ea_100%)] p-7 md:p-10">
           <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr] xl:items-center">
             <div>
@@ -241,7 +241,7 @@ export default async function HomePage() {
       <AdoptionShowcase pets={adoptionPets.slice(0, 6)} />
 
       {settings.barilocheEnabled ? (
-        <section className="shell mt-20">
+        <section className="shell mt-12 md:mt-20">
           <div className="rounded-[36px] bg-black px-8 py-14 text-white md:px-12">
             <p className="eyebrow text-white/58">Bariloche</p>
             <h2 className="mt-4 font-display text-4xl tracking-[-0.05em] md:text-6xl">
@@ -254,8 +254,8 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="shell mt-20 mb-4 grid gap-6 xl:grid-cols-2">
-        <div className="card-surface p-7 md:p-9">
+      <section className="shell mt-12 md:mt-20 mb-4 grid gap-6 xl:grid-cols-2">
+        <div className="card-surface p-5 md:p-9">
           <SectionHeading
             eyebrow="Preguntas frecuentes"
             title="Comprá con toda la información clara"

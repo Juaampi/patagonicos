@@ -173,7 +173,7 @@ export default async function ProductsPage({
 
   return (
     <section className="shell pb-12 pt-6 md:pt-12">
-      <div className="card-surface overflow-hidden p-7 md:p-9">
+      <div className="card-surface overflow-hidden p-5 md:p-9">
         <div className="max-w-3xl">
           <SectionHeading
             eyebrow={selectedAnimal ? speciesContent[selectedAnimal].eyebrow : normalizedCategory ?? 'Colección completa'}
@@ -222,17 +222,17 @@ export default async function ProductsPage({
               <SlidersHorizontal className="h-4 w-4" />
               Filtros
             </div>
-            <div className="mt-3 flex flex-wrap gap-3">
+            <div className="mt-3 -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
               <Link
                 href={buildProductsHref(null, normalizedCategory, selectedSort, finderParams)}
-                className={`rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedAnimal === null)}`}
+                className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedAnimal === null)}`}
               >
                 Todo
               </Link>
               {hasDogProducts ? (
                 <Link
                   href={buildProductsHref('DOG', normalizedCategory, selectedSort, finderParams)}
-                  className={`rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedAnimal === 'DOG')}`}
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedAnimal === 'DOG')}`}
                 >
                   Perros
                 </Link>
@@ -240,7 +240,7 @@ export default async function ProductsPage({
               {hasCatProducts ? (
                 <Link
                   href={buildProductsHref('CAT', normalizedCategory, selectedSort, finderParams)}
-                  className={`rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedAnimal === 'CAT')}`}
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedAnimal === 'CAT')}`}
                 >
                   Gatos
                 </Link>
@@ -248,7 +248,7 @@ export default async function ProductsPage({
               {hasHumanProducts ? (
                 <Link
                   href={buildProductsHref('HUMAN', normalizedCategory, selectedSort, finderParams)}
-                  className={`rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedAnimal === 'HUMAN')}`}
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedAnimal === 'HUMAN')}`}
                 >
                   Importados
                 </Link>
@@ -258,10 +258,10 @@ export default async function ProductsPage({
 
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/48">Categorías</p>
-            <div className="mt-3 flex flex-wrap gap-3">
+            <div className="mt-3 -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
               <Link
                 href={buildProductsHref(selectedAnimal, null, selectedSort, finderParams)}
-                className={`rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(normalizedCategory === null)}`}
+                className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(normalizedCategory === null)}`}
               >
                 Todas
               </Link>
@@ -269,7 +269,7 @@ export default async function ProductsPage({
                 <Link
                   key={category}
                   href={buildProductsHref(selectedAnimal, category, selectedSort, finderParams)}
-                  className={`rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(normalizedCategory === category)}`}
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(normalizedCategory === category)}`}
                 >
                   {category}
                 </Link>
@@ -279,12 +279,12 @@ export default async function ProductsPage({
 
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/48">Ordenar por</p>
-            <div className="mt-3 flex flex-wrap gap-3">
+            <div className="mt-3 -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
               {sortOptions.map((option) => (
                 <Link
                   key={option.value}
                   href={buildProductsHref(selectedAnimal, normalizedCategory, option.value, finderParams)}
-                  className={`rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedSort === option.value)}`}
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition ${getFilterChipClass(selectedSort === option.value)}`}
                 >
                   {option.label}
                 </Link>
@@ -295,7 +295,7 @@ export default async function ProductsPage({
       </div>
 
       <div className="mt-8 grid gap-8 xl:grid-cols-[300px_1fr]">
-        <aside className="space-y-4">
+        <aside className={`space-y-4 ${settings.petSizeFinderEnabled ? '' : 'hidden xl:block'}`}>
           {settings.petSizeFinderEnabled ? (
             <PetSizeFinderCard
               compact
@@ -303,7 +303,7 @@ export default async function ProductsPage({
             />
           ) : null}
 
-          <div className="card-surface p-6">
+          <div className="card-surface hidden p-6 xl:block">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/48">Cómo recorrer</p>
             <div className="mt-4 space-y-3 text-sm leading-7 text-black/62">
               <p>Primero elegí si querés ver todo el catálogo o un departamento.</p>
@@ -312,7 +312,7 @@ export default async function ProductsPage({
             </div>
           </div>
 
-          <div className="card-surface p-6">
+          <div className="card-surface hidden p-6 xl:block">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/48">Categorías visibles</p>
             <div className="mt-4 space-y-2">
               {allCategories.map((category) => {

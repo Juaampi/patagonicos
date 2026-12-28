@@ -891,12 +891,11 @@ export function CheckoutForm({
         }`}
       >
         <div className="space-y-6">
-          <div className="card-surface p-7">
+          <div className="card-surface p-5 md:p-7">
             <p className="eyebrow">Checkout</p>
-            <h1 className="mt-4 font-display text-4xl tracking-[-0.05em] text-black md:text-5xl">Elegí cómo recibir tu pedido y pagalo de forma simple</h1>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-black/62 md:text-base md:leading-8">
-              Definí si querés envío a domicilio o retiro en sucursal Andreani, completá tus datos y seguí al pago.
-              Vas a poder revisar el estado del pedido desde tu cuenta después de comprar.
+            <h1 className="mt-4 font-display text-3xl tracking-[-0.05em] text-black md:text-5xl">Completá tu compra</h1>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-black/62 md:mt-4 md:text-base md:leading-8">
+              Elegí cómo recibirlo, completá tus datos y seleccioná el medio de pago. Después vas a poder seguir tu pedido desde tu cuenta.
             </p>
             {state.status !== 'idle' ? (
               <div
@@ -920,7 +919,7 @@ export function CheckoutForm({
             ) : null}
           </div>
 
-          <div className="card-surface p-7">
+          <div className="card-surface p-5 md:p-7">
             <div className="grid gap-6">
               <div className="rounded-[24px] border border-black/8 bg-[#fafaf8] p-5">
                 <div className="flex items-start justify-between gap-4">
@@ -1172,7 +1171,7 @@ export function CheckoutForm({
             </div>
           </div>
 
-          <div className="card-surface p-7">
+          <div className="card-surface p-5 md:p-7">
             <h2 className="font-display text-3xl tracking-[-0.05em]">
               {isBranchPickup ? 'Datos para retirar en sucursal' : 'Datos del cliente'}
             </h2>
@@ -1375,7 +1374,7 @@ export function CheckoutForm({
             />
           </div>
 
-          <div className="card-surface p-7">
+          <div className="card-surface p-5 md:p-7">
             <div className="grid gap-3">
               <div className="rounded-[24px] border border-black/10 bg-white p-4">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center">

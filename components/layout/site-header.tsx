@@ -190,7 +190,7 @@ export function SiteHeader({ settings }: { settings: StoreSettingsSnapshot }) {
               type="button"
               aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
               onClick={() => setMobileOpen((value) => !value)}
-              className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-black/10 text-black/82 transition hover:bg-black/4"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/82 transition hover:bg-black/4"
             >
               {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
             </button>
@@ -249,18 +249,18 @@ export function SiteHeader({ settings }: { settings: StoreSettingsSnapshot }) {
             <Link
               href="/perfil"
               aria-label="Perfil"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-black/82 transition hover:bg-black/4 hover:text-black md:h-9 md:w-9"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-black/82 transition hover:bg-black/4 hover:text-black md:h-9 md:w-9"
             >
-              <UserRound className="h-4 w-4 md:h-4.5 md:w-4.5" />
+              <UserRound className="h-5 w-5 md:h-4.5 md:w-4.5" />
             </Link>
             <Link
               href="/carrito"
               aria-label="Carrito"
-              className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full text-black/82 transition hover:bg-black/4 hover:text-black md:h-9 md:w-9 ${
+              className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full text-black/82 transition hover:bg-black/4 hover:text-black md:h-9 md:w-9 ${
                 cartAnimating ? 'cart-bounce cart-ring bg-black/[0.04]' : ''
               }`}
             >
-              <ShoppingBag className="h-4 w-4 md:h-4.5 md:w-4.5" />
+              <ShoppingBag className="h-5 w-5 md:h-4.5 md:w-4.5" />
               {isHydrated ? (
                 <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-[9px] font-bold text-white shadow-[0_6px_14px_rgba(0,0,0,0.18)] md:h-6 md:min-w-6 md:px-1.5 md:text-[11px]">
                   {itemCount}

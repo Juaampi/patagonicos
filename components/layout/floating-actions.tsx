@@ -27,6 +27,7 @@ function WhatsAppMonoIcon({ className = 'h-5 w-5' }: { className?: string }) {
 
 export function FloatingActions() {
   const pathname = usePathname()
+  const isProductDetail = pathname?.startsWith('/productos/')
   const { itemCount, isHydrated } = useCart()
   const [cartAnimating, setCartAnimating] = useState(false)
 
@@ -54,7 +55,7 @@ export function FloatingActions() {
   }
 
   return (
-    <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 md:bottom-6 md:right-6">
+    <div className={`fixed ${isProductDetail ? 'bottom-[calc(env(safe-area-inset-bottom)+8rem)]' : 'bottom-5'} right-4 z-40 flex flex-col gap-3 md:bottom-6 md:right-6`}>
       <Link
         href={getSiteWhatsAppHref('Hola, quiero hacer una consulta sobre Patagónicos.')}
         target="_blank"
@@ -71,6 +72,8 @@ export function FloatingActions() {
         href="/carrito"
         aria-label="Ir al carrito"
         className={`relative inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white text-black shadow-[0_12px_35px_rgba(0,0,0,0.12)] transition hover:-translate-y-0.5 hover:bg-black hover:text-white ${
+          isProductDetail ? 'max-md:hidden' : ''
+        } ${
           cartAnimating ? 'cart-bounce cart-ring' : ''
         }`}
       >

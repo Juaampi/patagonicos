@@ -58,7 +58,7 @@ export function CartPageClient({
   return (
     <section className="shell pb-12 pt-32">
       <div className="space-y-8">
-        <div className="card-surface p-7">
+        <div className="card-surface p-5 md:p-7">
           <p className="eyebrow">Carrito</p>
           <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
@@ -89,7 +89,7 @@ export function CartPageClient({
           </div>
         </div>
 
-        <div className="card-surface p-7">
+        <div className="card-surface p-5 md:p-7">
           {comboDiscountAmount > 0 ? (
             <div className="mb-5 rounded-[24px] border border-emerald-200 bg-[linear-gradient(135deg,#f5fbf7_0%,#edf7f1_52%,#e2f3ea_100%)] px-5 py-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-800">Promo 2x1 activa</p>
